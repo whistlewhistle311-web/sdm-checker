@@ -1,7 +1,7 @@
 name: 스레드
 
 # threads/CHECK 바뀜 → 연결 확인 / threads/SEARCH 바뀜 → 검색 / threads/queue/*/APPROVED → 게시
-# 매주 월요일 → 토큰 연장
+# 매주 월요일 → 토큰 연장 후 새 토큰을 Secrets THREADS_TOKEN에 자동으로 넣음 (SECRETS_PAT 필요)
 on:
   push:
     branches: [main]
@@ -46,7 +46,23 @@ jobs:
       - name: 실행
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          NEW_TOKEN_FILE: ${{ runner.temp }}/new_threads_token
         run: set -o pipefail; python threads/tools/th.py "${{ steps.mode.outputs.mode }}" | tee threads/last-run.txt
+      - name: 새 토큰 Secrets에 넣기
+        env:
+          NEW_TOKEN_FILE: ${{ runner.temp }}/new_threads_token
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        run: |
+          [ -s "$NEW_TOKEN_FILE" ] || { echo "바꿀 토큰 없음"; exit 0; }
+          echo "::add-mask::$(cat "$NEW_TOKEN_FILE")"
+          if [ -z "$GH_TOKEN" ]; then
+            rm -f "$NEW_TOKEN_FILE"
+            echo "::error::SECRETS_PAT 없음 — 휘가 Secrets에 SECRETS_PAT를 넣어야 새 토큰이 저장됨 (기존 토큰도 만료 전까지는 작동)"
+            exit 1
+          fi
+          gh secret set THREADS_TOKEN --repo "$GITHUB_REPOSITORY" < "$NEW_TOKEN_FILE"
+          rm -f "$NEW_TOKEN_FILE"
+          echo "THREADS_TOKEN을 새 토큰으로 바꿔 넣음" | tee -a threads/last-run.txt
       - name: 결과 기록
         if: always()
         run: |

@@ -1,7 +1,7 @@
 """스레드 @sdm.check 자동화 (Threads API).
 
   python threads/tools/th.py check     # 연결 확인
-  python threads/tools/th.py refresh   # 장기 토큰 연장(60일). 토큰 문자열이 바뀌면 실패로 알림
+  python threads/tools/th.py refresh   # 장기 토큰 연장(60일). 새 토큰은 NEW_TOKEN_FILE에 쓰고 워크플로가 Secrets에 넣음
   python threads/tools/th.py search    # threads/SEARCH 의 검색어로 최근 글 찾기 → threads/search/최근.json
   python threads/tools/th.py publish   # threads/queue/<이름>/ 중 APPROVED 있고 POSTED 없는 것 게시
 
@@ -60,10 +60,21 @@ def refresh():
     old = tok()
     r = call("GET", "refresh_access_token", base="https://graph.threads.net",
              grant_type="th_refresh_token")
+    new = r.get("access_token", "").strip()
+    if not new:
+        sys.exit("연장 응답에 토큰이 없음")
     days = int(r.get("expires_in", 0)) // 86400
     print(f"연장 OK: 앞으로 약 {days}일")
-    if hashlib.sha256(r.get("access_token", "").encode()).digest() != hashlib.sha256(old.encode()).digest():
-        sys.exit("새 토큰 문자열이 나옴 — 휘가 Secrets THREADS_TOKEN을 새로 넣어야 함 (기존 토큰도 만료 전까지는 작동)")
+    if hashlib.sha256(new.encode()).digest() == hashlib.sha256(old.encode()).digest():
+        return
+    # 새 토큰은 화면·기록에 찍지 않는다. 저장소 밖 임시 파일에만 쓰고, 다음 단계가 Secrets에 넣는다.
+    out = os.environ.get("NEW_TOKEN_FILE", "").strip()
+    if not out:
+        sys.exit("새 토큰 문자열이 나옴 — NEW_TOKEN_FILE이 없어 저장 못 함 (기존 토큰도 만료 전까지는 작동)")
+    fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(new)
+    print("새 토큰 받음 — 다음 단계에서 Secrets THREADS_TOKEN에 바꿔 넣음")
 
 
 def search():
