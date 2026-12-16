@@ -18,6 +18,15 @@ def slug(n):
     return re.sub(r"[^0-9A-Za-z가-힣]+", "-", n).strip("-").lower()
 
 
+def josa(n):
+    """이름 뒤 '이/가': 마지막 글자에 받침이 있으면 '이'."""
+    n = re.sub(r"\s*\([^)]*\)\s*$", "", n).strip()  # 끝 괄호(옛 이름)는 읽지 않으니 빼고 본다
+    c = n[-1:]
+    if "가" <= c <= "힣":
+        return "이" if (ord(c) - 0xAC00) % 28 else "가"
+    return "이" if c.isdigit() or c.isalpha() and c.lower() in "lmnr" else "가"
+
+
 def url(x):
     return f"/s/{x['c']}/{slug(x['n'])}/"
 
@@ -47,6 +56,7 @@ h2{margin:0;font-size:19px;font-weight:800}.lead{margin:0;color:var(--ink)}
 .note{background:var(--warn-soft);color:var(--warn);border-radius:16px;padding:12px 16px;font-size:14px}
 .cta{display:grid;gap:10px}.btn{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:14px 18px;font-weight:800;text-decoration:none}
 .btn.sub{background:var(--accent-soft);color:var(--ink)}
+.ask{background:var(--paper);border:2px solid var(--accent);border-radius:var(--r);padding:16px 18px;display:grid;gap:8px}.ask p{margin:0}.ask .t{font-weight:800;font-size:16.5px}.ask small{color:var(--muted);font-size:13px}
 ul.q{margin:0;padding-left:20px;display:grid;gap:6px}
 .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.rel a{background:var(--paper);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);display:grid}.rel small{color:var(--muted)}
 footer{font-size:12.5px;color:var(--muted);display:grid;gap:6px}"""
@@ -70,6 +80,15 @@ def cf_token():
 
 
 CF = cf_token()
+
+
+def data_date():
+    """자료 기준일 = compare.html 원문 자료를 모은 날(built). 페이지를 다시 만든 날이 아니다."""
+    m = re.search(r'"built":\s*"([0-9-]+)"', (ROOT / "compare.html").read_text(encoding="utf-8"))
+    return m.group(1) if m else TODAY.isoformat()
+
+
+ASOF = data_date()
 
 
 def page(x, rel):
@@ -102,6 +121,7 @@ def page(x, rel):
 <nav class="crumb"><a href="/">스드메체크</a> › <a href="/s/">샵별 가격</a> › {c}</nav>
 <section class="band"><div class="eyebrow">{c} · 대행사 {k}곳 공개 · 원문 그대로</div><h1>{e(n)} 가격</h1>
 <p class="lead">서울 결혼준비대행 {k}곳이 한국소비자원 참가격에 공개한 {e(n)} 가격이에요. 최근 공개된 순서로 놓았어요.</p></section>
+<section class="ask" aria-label="받은 견적 확인"><p class="t">{e(n)}{josa(n)} 들어간 견적 받으셨어요?</p><p>지역과 스드메 총액만 넣으면 실제 계약 금액 중 어디쯤인지 바로 나와요. 결과 화면에서 무료 글 검토도 신청할 수 있어요.</p><a class="btn" href="/#checker">내 견적 총액 넣어 보기</a><small>지금은 무료 · 회원가입·연락처 안 받아요</small></section>
 <section class="card" aria-label="대행사별 공개 가격">{''.join(rows)}</section>
 {'<p class="note">공개일이 6개월 넘은 자료가 있어요. 지금 상담 가격과 다를 수 있으니 최근 공개된 줄을 기준으로 물어보세요.</p>' if any_old else ''}
 <p class="note">대행사마다 구성(포함 항목, 횟수, 직급, 시간대)이 달라요. 가격을 나란히 비교하기 전에 원문 표에서 구성이 같은지 먼저 보세요.</p>
@@ -115,7 +135,7 @@ def page(x, rel):
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(
         HEAD.format(title=e(title), desc=e(desc), canon=canon, css=CSS, cf=CF,
-                    ld=f'<script type="application/ld+json">{ld}</script>') + body + FOOT.format(today=TODAY.isoformat()),
+                    ld=f'<script type="application/ld+json">{ld}</script>') + body + FOOT.format(today=ASOF),
         encoding="utf-8")
 
 
@@ -141,11 +161,11 @@ def main():
 {''.join(secs)}"""
     (ROOT / "s").mkdir(exist_ok=True)
     (ROOT / "s" / "index.html").write_text(
-        HEAD.format(title=e(title), desc=e(desc), canon=canon, css=CSS, cf=CF, ld="") + body + FOOT.format(today=TODAY.isoformat()),
+        HEAD.format(title=e(title), desc=e(desc), canon=canon, css=CSS, cf=CF, ld="") + body + FOOT.format(today=ASOF),
         encoding="utf-8")
     # 사이트맵
     t = TODAY.isoformat()
-    urls = [SITE + "/", SITE + "/compare.html", SITE + "/s/"] + [SITE + url(x) for x in V]
+    urls = [SITE + "/", SITE + "/compare.html", SITE + "/checklist.html", SITE + "/s/"] + [SITE + url(x) for x in V]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{t}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
