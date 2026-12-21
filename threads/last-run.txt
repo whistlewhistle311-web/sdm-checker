@@ -1,2 +1,2 @@
-연장 OK: 앞으로 약 60일
+연장 OK: 앞으로 약 59일
 새 토큰 받음 — 다음 단계에서 Secrets THREADS_TOKEN에 바꿔 넣음
