@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>받은 스드메 견적서, 빠진 추가금까지 PDF로 정리 | 스드메체크</title>
+<meta name="description" content="스드메 견적서 사진을 보내면 우리 지역 계약금액에서 어디쯤인지, 견적서에 안 보이는 추가금, 계약 전에 물어볼 말을 PDF로 정리해 드려요. 두세 곳 나란히 비교도 돼요. 14,900원부터, 결과 예시 공개.">
+<link rel="canonical" href="https://sdmcheck.kr/quote-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sdmcheck.kr/quote-pdf/">
+<meta property="og:title" content="받은 스드메 견적서, 빠진 추가금까지 PDF로">
+<meta property="og:description" content="우리 지역에서 어디쯤인지, 안 적힌 추가금, 물어볼 말. 결과 예시를 먼저 보세요.">
+<meta property="og:image" content="https://sdmcheck.kr/og-v2.png">
+<link rel="icon" href="/icon.png">
+<style>
+/* 색·카드·버튼은 /sdm-cost/와 같은 값. 비교표 줄긋기는 knowledge/design-md/nerdwallet(가는 줄, 머리글만 옅게). */
+:root{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#242033;background:#faf4f7}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;word-break:keep-all;overflow-wrap:break-word}a{color:#742647}header,main,footer{max-width:760px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:12px}
+header a{text-decoration:none;font-weight:750;display:inline-block;padding:8px 0}footer a{display:inline-block;padding:6px 2px}
+.kicker{font-size:13px;font-weight:700;color:#8c2b50;margin:8px 0 0}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.3;letter-spacing:-.04em;margin:8px 0 12px}
+.lead{font-size:17px;line-height:1.75;color:#5c5366;margin:0}
+.card{background:#fff;border:1px solid #e9d6df;border-radius:22px;margin:14px 0;padding:22px}
+.card h2{font-size:20px;line-height:1.4;margin:0 0 10px;letter-spacing:-.02em}.card h3{font-size:16px;margin:20px 0 6px}
+.card p,.card li{line-height:1.7;color:#4f4858}.card p{margin:0 0 12px}.card p:last-child{margin-bottom:0}
+.small{font-size:13px;line-height:1.6}.card .small{color:#635a69}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cta{border:0;border-radius:999px;padding:14px 22px;font-size:15px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;background:#8c2b50;color:#fff}
+.cta:hover{background:#621a38}.cta.secondary{background:#f3e5ec;color:#6b2847}.cta.secondary:hover{background:#ead3de}
+:focus-visible{outline:3px solid #c84b7e;outline-offset:3px}
+.sample{border:1px solid #d9c0cc;border-radius:16px;overflow:hidden;margin:14px 0 0}
+.sample>p{background:#8c2b50;color:#fff;font-size:13px;line-height:1.5;padding:10px 16px;margin:0}
+.sample>div{padding:16px}
+.verdict{font-size:17px;font-weight:750;line-height:1.6;margin:0}.card .verdict{color:#242033}
+.scale{position:relative;height:84px;margin:10px 0 0}
+.scale i{position:absolute;left:0;right:0;top:40px;height:12px;border-radius:9px;background:#f0dfe7}
+.scale u{position:absolute;top:40px;height:12px;background:#cf94ae}
+.scale b{position:absolute;top:0;transform:translateX(-50%);background:#8c2b50;color:#fff;font-size:12.5px;padding:4px 9px;border-radius:8px;white-space:nowrap}
+.scale b::after{content:"";position:absolute;left:50%;top:100%;margin-left:-1px;width:2px;height:18px;background:#8c2b50}
+.scale span{position:absolute;top:57px;transform:translateX(-50%);font-size:12px;line-height:1.35;text-align:center;white-space:nowrap;color:#5f5667}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 6px;text-align:left;border-top:1px solid #eee2e8;vertical-align:top;line-height:1.5}
+th{font-weight:700}thead th{font-size:13px;color:#5f5667;border-top:0}tbody th{color:#5f5667;font-size:13px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td small{display:block;color:#635a69;font-size:12px}
+.vs td:last-child,.vs thead th:last-child{background:#fbf3f7}.vs th:first-child{width:23%}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cmp th:first-child{width:24%}.scroll{overflow-x:auto}
+ul,ol{padding-left:20px;margin:0 0 12px}li{margin:6px 0}
+.pick label{display:block;font-weight:700;margin-top:12px}.pick label:first-of-type{margin-top:0}
+select{font-family:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid #d9c8d0;background:#fcfafb;color:#25202c;width:100%;margin:6px 0 0}
+.out{background:#f6eaf0;border-radius:16px;padding:16px;margin-top:14px}.card .out p{color:#3a3142}.out b{color:#6d2140}
+.pk{border-top:1px solid #eee2e8;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 14px}.pk:first-of-type{border-top:0;padding-top:4px}
+.pk strong{font-size:16px}.pk em{font-style:normal;font-size:20px;font-weight:800;color:#6d2140;letter-spacing:-.02em;white-space:nowrap}.card .pk p{grid-column:1/-1;margin:4px 0 0;font-size:14.5px}
+details{border-top:1px solid #eee2e8}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:700;padding:13px 0;line-height:1.5}details p{padding-bottom:4px}.more{border-bottom:1px solid #eee2e8}.more:first-of-type{border-top:1px solid #eee2e8}.more summary{font-size:14px;color:#742647}
+footer{font-size:13px;color:#6d6672;padding-bottom:48px;line-height:1.7}
+@media(max-width:480px){.card{padding:20px 18px}.actions .cta{width:100%}.sample>div{padding:14px}th,td{padding:9px 5px}table{font-size:13.5px}}
+@media(prefers-color-scheme:dark){:root{color:#f4eaf1;background:#17141a}a{color:#efa3c7}.card{background:#211c24;border-color:#40303b}.card p,.card li,.lead,.card .small,footer,thead th,tbody th,td small,.scale span{color:#c9bdc8}.kicker,.out b,.pk em{color:#f2a8c8}.card .verdict{color:#f4eaf1}th,td,.pk,details,.more:first-of-type{border-color:#3e3440}.more summary{color:#efa3c7}.sample{border-color:#5a4350}.card .sample>p,.scale b,.cta{color:#fff}.scale i{background:#3b2c36}.scale u{background:#a45a7a}.scale b::after{background:#f2a8c8}.vs td:last-child,.vs thead th:last-child{background:#2a2029}select{background:#211c24;border-color:#564352;color:#f5ecf2}.out{background:#2f2230}.card .out p{color:#eadfe7}.cta.secondary{background:#392632;color:#f3cce0}.cta.secondary:hover{background:#4a3341}}
+</style></head>
+<body>
+<header><a href="/">스드메체크</a><a href="/checklist.html">계약 전 체크리스트</a></header>
+<main>
+<p class="kicker">스드메체크가 직접 하는 유료 정리 · 14,900원부터</p>
+<h1>받은 스드메 견적서,<br>빠진 추가금 찾아 드려요</h1>
+<p class="lead">견적서 사진을 보내 주시면 우리 지역 계약금액에서 어디쯤인지, 견적서에 안 보이는 추가금이 무엇인지, 계약 전에 뭘 물어봐야 하는지 PDF로 정리해 드려요. AI 도구로 비교하고, 운영자가 훑어본 뒤 보내요.</p>
+<div class="actions"><a class="cta" href="#pick">내 견적에 맞는 것 고르기</a><a class="cta secondary" href="#sample">결과 예시 먼저 보기</a></div>
+
+<section class="card" id="sample" aria-labelledby="s1">
+<h2 id="s1">이렇게 받아요</h2>
+<div class="sample">
+<p><b>한 곳 확인(29,000원) 예시, 일부</b><br>견적 금액은 지어낸 것이고, 통계는 실제 공개 자료예요</p>
+<div>
+<p class="verdict">기본가 390만원은 서울(강남3구) 가운데 값 350만원보다 40만원 높고, 계약 절반이 모인 270만~450만원 안에 있어요.</p>
+<div class="scale" role="img" aria-label="25% 지점 270만원, 가운데 값 350만원, 내 견적 390만원, 75% 지점 450만원"><i></i><u style="left:20%;width:60%"></u><b style="left:60%">내 견적 390만원</b><span style="left:20%">25% 지점<br>270만원</span><span style="left:46.7%">가운데 값<br>350만원</span><span style="left:80%">75% 지점<br>450만원</span></div>
+<h3>구성 맞춰 보기</h3>
+<table class="cmp"><thead><tr><th scope="col"><span class="vh">구성</span></th><th scope="col">이 견적서</th><th scope="col">조사 기준</th></tr></thead><tbody>
+<tr><th scope="row">스튜디오</th><td>앨범 20쪽, 액자 안 적힘</td><td>앨범 20쪽, 액자 20R</td></tr>
+<tr><th scope="row">드레스</th><td>본식 1벌, 촬영 안 적힘</td><td>본식 1벌, 촬영 3벌</td></tr>
+<tr><th scope="row">메이크업</th><td>본식만 적힘</td><td>본식과 촬영</td></tr>
+</tbody></table>
+<p class="small" style="margin-top:8px">구성이 다르면 금액만으로 견줄 수 없어서, 다른 칸부터 업체에 물어보도록 표시해요.</p>
+<h3>견적서에 안 보이는 추가금</h3>
+<table><thead><tr><th scope="col">항목</th><th scope="col" style="text-align:right">가운데 값 (전국)</th></tr></thead><tbody>
+<tr><td>원본 사진파일<small>공정위 표준약관은 기본 포함 권고</small></td><td class="n">30만원<small>19.25만~38.5만 · 352건</small></td></tr>
+<tr><td>헬퍼비, 촬영일</td><td class="n">25만원<small>절반 이상이 25만 · 294건</small></td></tr>
+<tr><td>헬퍼비, 본식일</td><td class="n">25만원<small>22만~25만 · 279건</small></td></tr>
+</tbody></table>
+<details class="more"><summary>피팅비·얼리스타트비·지정비도 보기</summary><table><tbody>
+<tr><td>드레스 피팅비<small>공정위 표준약관은 기본 포함 권고</small></td><td class="n">5.5만원<small>5.5만~8.25만 · 209건</small></td></tr>
+<tr><td>메이크업 얼리스타트비<small>이른 시간 예식일 때. 공정위 표준약관은 기본 포함 권고</small></td><td class="n">13.57만원<small>6만~16.5만 · 223건</small></td></tr>
+<tr><td>드레스 지정비</td><td class="n">88만원<small>55만~140만 · 111건</small></td></tr>
+</tbody></table></details>
+<h3>그래서 업체에 물어볼 말</h3>
+<ol>
+<li>원본 사진파일과 드레스 피팅비가 기본가에 들어 있나요? 따로라면 각각 얼마인가요?</li>
+<li>헬퍼비는 촬영날과 본식날 각각 얼마이고, 현장에서 내나요?</li>
+<li>촬영 드레스는 기본 몇 벌이고, 메이크업은 촬영날도 포함인가요?</li>
+</ol>
+</div></div>
+<div class="sample">
+<p><b>두세 곳 비교(49,000원) 예시, 일부</b><br>업체와 견적은 모두 지어낸 것이에요. 서울(강남3구) 가운데 값 350만원 기준</p>
+<div><table class="cmp"><thead><tr><th scope="col"><span class="vh">항목</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+<tr><th scope="row">기본가</th><td>390만</td><td>320만</td><td>460만</td></tr>
+<tr><th scope="row">가운데 값과 차이</th><td>+40만</td><td>-30만</td><td>+110만</td></tr>
+<tr><th scope="row">촬영 드레스</th><td>안 적힘</td><td>3벌</td><td>4벌</td></tr>
+<tr><th scope="row">원본 사진파일</th><td>안 적힘</td><td>포함</td><td>안 적힘</td></tr>
+<tr><th scope="row">드레스 피팅비</th><td>안 적힘</td><td>안 적힘</td><td>포함</td></tr>
+</tbody></table>
+<p class="small" style="margin-top:8px">구성이 서로 달라서 차이 금액만으로 어느 쪽이 낫다고 말할 수 없어요. 그래서 업체마다 먼저 물어볼 것을 적어 드려요.</p>
+<ul style="margin:8px 0 0"><li><b>A</b> 촬영 드레스 벌수, 원본 포함 여부</li><li><b>B</b> 피팅비 포함 여부, 헬퍼비 금액</li><li><b>C</b> 원본 포함 여부, 3벌로 줄이면 얼마인지</li></ul></div></div>
+<p class="small" style="margin-top:12px">자료: <a href="https://www.price.go.kr/tprice/portal/wedding/areaStatisticDetailSDM.do" rel="noopener">한국소비자원 참가격</a>, 2026년 8월 기준. 서울(강남3구) 스드메 패키지 계약 571건, 추가금은 전국. 예식하는 달이 아니라 계약한 달로 모은 통계예요. 추가금은 이 견적에 꼭 붙는 돈이 아니라 물어볼 때 참고할 금액이에요. 표준약관은 <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148941326" rel="noopener">공정위 결혼준비대행업 표준약관</a>(2025년 4월)이고, 권고라서 안 쓰는 업체도 있을 수 있어요.</p>
+</section>
+
+<section class="card" aria-labelledby="s2">
+<h2 id="s2">무료로도 되나요?</h2>
+<p>네. 금액 위치, 추가금 항목별 보통 금액, 물어볼 말은 <a href="/#pkg">무료 검사기</a> 화면에서 바로 나와요. 신청하면 글로도 정리해 드리고요. <b>견적서가 1곳이면 무료부터 해 보세요.</b> 항목마다 구성을 맞춰 보거나 두세 곳을 나란히 보고 싶을 때 유료가 맞아요.</p>
+<table class="vs"><thead><tr><th scope="col"><span class="vh">구분</span></th><th scope="col">무료 검사기·검토</th><th scope="col">유료 PDF</th></tr></thead><tbody>
+<tr><th scope="row">보내는 것</th><td>지역·금액·항목을 직접 입력 (사진은 인스타 DM으로)</td><td>견적서 사진</td></tr>
+<tr><th scope="row">금액 위치</th><td>화면에서 바로</td><td>있음</td></tr>
+<tr><th scope="row">추가금</th><td>화면에서 항목별 보통 금액과 예상 총액, 글로도 정리</td><td>견적서와 대조해 5~10개</td></tr>
+<tr><th scope="row">물어볼 말</th><td>화면에 여러 개, 글로 3개</td><td>내 견적서에 맞춰 3개나 5개, 두세 곳 비교는 곳마다 7개</td></tr>
+<tr><th scope="row">구성 맞춰 보기</th><td>없음</td><td>한 곳 확인부터</td></tr>
+<tr><th scope="row">나란히 비교</th><td>없음</td><td>두세 곳 비교에서</td></tr>
+<tr><th scope="row">추가 질문</th><td>없음</td><td>1~2회, 7일 안 (빠른 확인은 없음)</td></tr>
+<tr><th scope="row">글로 받기까지</th><td>이틀 안팎</td><td>영업일 1~3일</td></tr>
+</tbody></table>
+</section>
+
+<section class="card pick" id="pick" aria-labelledby="s3">
+<h2 id="s3">내 견적에는 뭐가 맞을까요</h2>
+<label for="rg">예식 지역</label>
+<select id="rg"><option value="">골라 주세요</option></select>
+<label for="ct">받은 견적서</label>
+<select id="ct"><option value="">골라 주세요</option><option value="1">1곳</option><option value="2">2~3곳</option><option value="4">4곳 이상</option><option value="0">아직 없어요</option></select>
+<div class="out" id="out" aria-live="polite" hidden></div>
+</section>
+
+<section class="card" aria-labelledby="s4">
+<h2 id="s4">가격</h2>
+<div class="pk"><strong>빠른 확인</strong><em>14,900원</em><p>견적서 1곳의 금액 위치, 추가금 5개, 질문 3개. PDF 1쪽, 영업일 1일. 내용은 무료 검토와 비슷해요. 직접 입력하는 대신 견적서 사진을 보내고 PDF로 받고 싶을 때 고르세요.</p></div>
+<div class="pk"><strong>한 곳 확인</strong><em>29,000원</em><p>견적서 1곳의 항목을 표로 옮기고 구성까지 맞춰 봐요. 추가금 5~10개, 질문 5개. PDF 2~3쪽, 영업일 2일, 추가 질문 1회.</p></div>
+<div class="pk"><strong>두세 곳 비교</strong><em>49,000원</em><p>견적서 2~3곳을 한 표에 나란히 놓아요. 곳마다 추가금 5~10개, 질문 7개. PDF 4~5쪽, 영업일 3일, 추가 질문 2회.</p></div>
+<h3>주문하면 이렇게 진행돼요</h3>
+<ol><li>크몽에서 상품을 고르고 결제해요.</li><li>크몽 대화창에 견적서 사진과 예식 지역·시기를 보내 주세요. 이름과 연락처는 가려 주세요.</li><li>AI 도구로 정리하고 운영자가 훑어본 PDF를 크몽으로 받아요. 물어볼 말은 업체에 그대로 보내시면 돼요.</li></ol>
+<p> 크몽에서는 판매자 이름이 '계산공방'이에요. 결제할 때 크몽 이용 수수료 4.5%가 따로 붙어요(2026-12-24 확인).</p>
+<p><b>작업을 시작하기 전에는 전액 환불해요.</b> 약속한 항목이 빠졌거나 숫자가 공개 자료와 다르면 고쳐 드리고, 원하시면 환불해요. 작업일을 넘기게 되면 먼저 알려 드리고, 원하시면 취소·환불해요. 그 밖의 환불은 크몽 규정을 따라요.</p>
+<div class="actions"><a class="cta" data-k href="https://kmong.com/gig/952175" target="_blank" rel="noopener">크몽에서 상품 보기</a></div>
+<p class="small" style="margin-top:12px">2026년 12월에 새로 연 상품이에요. 사기 전에 궁금한 건 크몽 '문의하기'로 물어보셔도 돼요.</p>
+</section>
+
+<section class="card" aria-labelledby="s5">
+<h2 id="s5">맡기기 전에 알아 두세요</h2>
+<details open><summary>견적서 사진은 어떻게 다루나요?</summary><p>이름·전화번호·이메일·주소·계약번호·주민번호·계좌번호·얼굴은 가리고 보내 주세요. 업체 이름, 금액, 항목은 가리지 않아야 비교할 수 있어요. 사진은 해외 업체의 AI 도구에 넣어 읽어요. 운영자 폰이나 컴퓨터에는 저장하지 않고, 전달이 끝나면 사진과 PDF를 지워요. 기록에는 지역·항목·금액만 남겨요. 크몽 대화창에 올린 첨부는 크몽에 남을 수 있어요.</p></details>
+<details><summary>누가 정리하나요?</summary><p>비교와 정리는 AI 도구로 하고, 전달하기 전에 운영자가 결과를 훑어봐요. 스드메체크는 2026년 11월부터 무료 견적 검토 8건을 올려 드렸어요. 웨딩 업체에게서 수수료를 받지 않아요.</p></details>
+<details><summary>이 업체랑 계약해도 될지도 알려 주나요?</summary><p>아니요. 숫자로 위치를 보여 드릴 뿐, 업체를 추천하거나 계약할지 말지를 정해 드리지는 않아요. 계약서 조항을 봐 드리거나 업체와 대신 이야기하지도 않아요. 법률 상담이 필요하거나 이미 분쟁이 생겼다면 1372 소비자상담센터에 물어보세요.</p></details>
+<details><summary>스튜디오·드레스·메이크업을 따로 계약했어요</summary><p>패키지 계약금액과는 바로 비교할 수 없어서, 스튜디오·드레스·메이크업을 각각의 가운데 값과 견줘 봐요. 이때는 25~75% 구간 없이 가운데 값과의 차이만 알려 드릴 수 있어요. 사기 전에 크몽 '문의하기'로 먼저 알려 주세요.</p></details>
+<details><summary>한국소비자원에서 하는 건가요?</summary><p>아니요. 한국소비자원과 관계없는 개인 서비스예요. 소비자원이 공개한 통계와 견줘 볼 뿐이고, 소비자원이 견적이나 이 서비스를 판단하거나 보증한 게 아니에요. 소비자원이 조사한 업체들의 계약이라 전체 시장 평균도 아니에요. 가격은 바뀔 수 있고 성수기·비수기에 따라 달라요. 최신 정보는 <a href="https://www.price.go.kr/tprice/portal/wedding/areaStatisticDetailSDM.do" rel="noopener">참가격</a>에서 확인해 주세요.</p></details>
+</section>
+</main>
+<footer>스드메체크가 직접 파는 유료 서비스 안내예요. 마지막 확인 2026-12-24.<br><a href="/">견적 검사기</a> · <a href="/sdm-cost/">스드메 비용 평균</a> · <a href="/helper-fee/">웨딩 헬퍼비</a> · <a href="/checklist.html">계약 전 체크리스트</a></footer>
+<script>
+// [지역, 2026년 8월 스드메 패키지 계약 수] (data.json regions.package_n)
+const R=[["서울(강남3구)", 571], ["서울(강남3구 외)", 8], ["경기도", 43], ["인천", 90], ["강원도", 60], ["대전", 65], ["충청도", 151], ["대구", 197], ["부산", 180], ["울산", 47], ["경상도", 17], ["전남·광주", 163], ["전북", 176], ["제주", 0]];
+const $=id=>document.getElementById(id);
+R.forEach((r,i)=>{const o=document.createElement("option");o.value=i;o.textContent=r[0];$("rg").append(o)});
+const K="https://kmong.com/gig/952175";
+function pick(){
+  const o=$("out"),g=$("rg").value,c=$("ct").value;o.replaceChildren();o.hidden=g===""&&c==="";if(o.hidden)return;
+  const p=(...x)=>{const e=document.createElement("p");e.append(...x);o.append(e)},b=t=>{const e=document.createElement("b");e.textContent=t;return e};
+  const btn=(t,h,k)=>{const d=document.createElement("div"),a=document.createElement("a");d.className="actions";a.className="cta";a.href=h;a.textContent=t;if(k){a.dataset.k="";a.target="_blank";a.rel="noopener"}d.append(a);o.append(d)};
+  const next=()=>g===""?p("지역도 골라 주시면 비교할 계약이 충분한지 알려 드려요."):btn("크몽에서 상품 보기",K,1);
+  if(c==="0"){p(b("아직은 사지 마세요."),br()," 견적서가 있어야 비교할 수 있어요. 상담 가기 전에 물어볼 것부터 챙겨 가세요.");btn("계약 전 체크리스트 보기","/checklist.html");return}
+  if(g!==""){const [name,n]=R[g];
+    if(!n){p(b("제주는 권해 드리지 않아요."),br(),"지금 쓰는 자료에 제주 스드메 패키지 계약금액이 없어서, 우리 지역에서 어디쯤인지 볼 수가 없어요. 원본 사진파일·헬퍼비·피팅비가 기본가에 들어 있는지는 꼭 물어보세요.");btn("물어볼 것 12가지 보기","/checklist.html");return}
+    if(g==="1")p("서울(강남3구 외)은 공개된 계약이 "+n+"건뿐이에요. 대신 수도권 712건과 비교하는데, 이 중 571건이 강남3구라 위치는 참고로만 보셔야 해요.");
+    else if(n<30)p(name+"는 공개된 계약이 "+n+"건뿐이라 위치는 참고로만 보셔야 해요. 추가금은 전국 자료로 비교해서 똑같이 받으실 수 있어요.");
+    else p(name+" 스드메 패키지 계약 "+n+"건과 비교해요.");}
+  if(c==="1"){p(b("먼저 무료부터 해 보세요."),br(),"금액 위치와 추가금, 물어볼 말이 화면에서 바로 나와요. 견적서 항목과 구성까지 맞춰 보고 싶으면 한 곳 확인(29,000원)이 맞아요.");btn("무료 검사기로 가기","/#pkg");
+    if(g!==""){btn("크몽에서 한 곳 확인 보기 (29,000원)",K,1);o.lastChild.firstChild.className="cta secondary"}}
+  if(c==="2"){p(b("두세 곳 비교, 49,000원"),br(),"2~3곳을 한 표에 나란히 놓고, 곳마다 물어볼 말 7개를 적어 드려요.");next()}
+  if(c==="4"){p(b("먼저 3곳으로 줄여 보세요."),br(),"한 번에 3곳까지 비교해요. 무료 검사기에 총액을 하나씩 넣어 보면 줄이기 쉬워요.");btn("무료 검사기로 가기","/#pkg")}
+}
+const br=()=>document.createElement("br");
+$("rg").addEventListener("change",pick);$("ct").addEventListener("change",pick);
+// 크몽 버튼 누른 수 세기: 주소를 /go/kmong/으로 바꿔 방문 통계에 따로 잡히게 한다 (첫 화면의 /applied/와 같은 방법, 한 번만)
+let gone=false;
+document.addEventListener("click",e=>{if(gone||!e.target.closest("[data-k]"))return;gone=true;try{history.pushState({k:1},"","/go/kmong/")}catch(_){}});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "354298f8ef5e4e84ac72db4cfffef2d9", "spa": true}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
