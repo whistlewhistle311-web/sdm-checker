@@ -71,7 +71,8 @@ HEAD = """<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name=
 <div class="top"><a class="logo" href="/">스드메체크</a><a class="pill" href="/s/">샵별 가격</a></div>"""
 
 FOOT = """<footer><p>출처: 한국소비자원 참가격 '결혼서비스 중요정보 공개'에 각 결혼준비대행 업체가 낸 자료예요. 가격은 원문을 고치지 않고 옮겼고, 업체가 자료를 고치면 달라질 수 있어요. 성수기·요일·시간대·구성에 따라 실제 계약 금액은 다를 수 있으니 최신 정보는 <a href="https://www.price.go.kr/" rel="noopener">참가격</a>에서 확인하세요.</p>
-<p>스드메체크는 특정 웨딩 업체나 대행사와 관계가 없고, 이 페이지는 광고가 아니에요. 자료 기준일 {today}.</p></footer></div></body></html>"""
+<p>스드메체크는 특정 웨딩 업체나 대행사와 관계가 없고, 이 페이지는 광고가 아니에요. 자료 기준일 {today}.</p>
+<p><a href="/next/">계약 뒤 준비: 혼수 체크리스트·신혼집 이사·신혼여행</a> (제휴 광고가 있는 페이지)</p></footer></div></body></html>"""
 
 
 def cf_token():
