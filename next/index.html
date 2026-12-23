@@ -106,7 +106,7 @@ footer{font-size:14px;color:var(--muted);padding-bottom:48px}footer p{margin:0 0
 <footer>
 <p><b>수익 구조</b> 이 페이지의 쿠팡 버튼은 제휴 링크예요. 눌러서 구매하면 스드메체크가 수수료를 받아요. 이사 견적 버튼도 광고 링크이고, 신청이 승인되면 건당 수수료를 받아요. 스드메 가격 비교와 견적 검사기에는 제휴 링크가 없고, 업체에게 돈을 받고 가격이나 순서를 바꾸지 않아요.</p>
 <p><b>개인정보</b> 체크한 내용은 이 브라우저에만 저장돼요. 스드메체크는 쿠키를 쓰지 않고, 방문 수만 Cloudflare 웹 분석으로 쿠키 없이 세요. 쿠팡으로 이동하면 쿠팡이 자체 쿠키를 쓸 수 있어요. 이사 견적 신청은 다이사 신청 화면(광고 중개사 리플알바 사이트)에서 이뤄지고, 거기에 넣은 정보는 다이사와 리플알바가 받아요. 그쪽 사이트도 자체 쿠키를 쓸 수 있어요.</p>
-<p><a href="/">스드메 견적 검사기</a> · <a href="/compare.html">공개 가격 비교</a> · <a href="/wedding-checklist/">결혼 준비 순서·체크리스트</a> · <a href="/marriage-grant/">결혼지원금 2027</a> · <a href="/photo-checklist/">웨딩촬영 준비물</a> · <a href="/newlywed-appliances/">신혼가전 견적 비교</a></p>
+<p><a href="/">스드메 견적 검사기</a> · <a href="/compare.html">공개 가격 비교</a> · <a href="/wedding-checklist/">결혼 준비 순서·체크리스트</a> · <a href="/marriage-grant/">결혼지원금 2027</a> · <a href="/newlywed-dishes/">신혼그릇 구성</a> · <a href="/newlywed-moving/">신혼집 이사</a> · <a href="/photo-checklist/">웨딩촬영 준비물</a> · <a href="/newlywed-appliances/">신혼가전 견적 비교</a></p>
 </footer>
 <script>
 "use strict";
@@ -155,8 +155,9 @@ for(const [group,items] of GROUPS){
     txt.append(el("b","",name),el("small","",tip));row.append(cb,txt);card.append(row);
     const a=el("a","",label+" ↗");a.href=C+code;a.target="_blank";a.rel="sponsored noopener noreferrer";links.append(a);
   }
-  const shop=el("div","shop");shop.append(el("p","","쿠팡에서 찾아보기 (제휴 링크, 구매하면 수수료를 받아요)"),links);card.append(shop);$("groups").append(card);
+  const shop=el("div","shop");shop.append(el("p","","쿠팡에서 찾아보기 (제휴 링크, 구매하면 수수료를 받아요)"),links);card.append(shop);if(group==="주방")card.id="kitchen";$("groups").append(card);
 }
+if(location.hash==="#kitchen")$("kitchen").scrollIntoView();
 function refresh(){
   const done=boxes.filter(b=>b.cb.checked),left=boxes.filter(b=>!b.cb.checked);
   $("count").textContent=done.length+"/"+boxes.length;
