@@ -88,7 +88,7 @@ ol{margin:0;padding-left:20px;display:grid;gap:6px}
       <p class="muted" style="font-size:13.5px">이 결과는 넣으신 지역·금액·항목을 바탕으로 AI가 쓰고, 다른 AI가 한 번 더 검수했어요.</p>
     </div>
     <p class="muted" id="err" hidden>결과를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>
-    <div class="box" id="paid" hidden><b>견적서를 두세 곳 받으셨다면</b><span>견적서 사진으로 항목과 구성을 맞춰 보고 나란히 비교한 PDF로 드려요. 스드메체크가 직접 하는 유료 서비스예요. <a href="/quote-pdf/" style="color:var(--accent)">결과 예시와 가격 보기</a></span></div>
+    <div class="box" id="more" hidden><b>견적서를 두세 곳 받으셨다면</b><span>한 표에 적어 비교하는 법을 정리해 뒀어요. <a href="/quote-pdf/" style="color:var(--accent)">비교하는 법 보기</a></span></div>
     <a class="btn ghost" href="/">검사기로 돌아가기</a>
   </section>
 
@@ -110,7 +110,7 @@ async function show(c){
     if(!r.ok) throw 0;
     const d=await r.json();
     ["s2","s3"].forEach(i=>$(i).classList.add("on")); $("steps").setAttribute("aria-label","진행 단계: 답장 완료");
-    $("done").hidden=false; $("paid").hidden=false;
+    $("done").hidden=false; $("more").hidden=false;
     $("headline").textContent=d.headline||"검토 결과";
     $("meta").textContent=[d.region,d.base,d.date?d.date+" 검토":""].filter(Boolean).join(" · ");
     (d.points||[]).forEach(p=>{const b=document.createElement("div");b.className="box";b.append(el("b",p.t));if(p.d)b.append(el("span",p.d));$("points").append(b);});
