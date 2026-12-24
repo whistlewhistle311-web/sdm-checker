@@ -16,22 +16,36 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 a{color:var(--accent)}header,main,footer{max-width:760px;margin:auto;padding:20px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;padding-block:8px}
-header a{text-decoration:none;font-weight:750;padding:12px 0}
+header a{text-decoration:none;font-weight:750;padding:14px 0}
 main{padding-top:4px}
 .ad{margin:0;padding:13px 16px;border-radius:14px;background:var(--soft);color:var(--softink);font-size:17px;font-weight:700;line-height:1.55}
 h1{font-size:clamp(27px,5vw,38px);line-height:1.3;letter-spacing:-.04em;margin:24px 0 12px}
 h2{font-size:24px;letter-spacing:-.03em;margin:44px 0 6px;scroll-margin-top:16px}
 h3{font-size:19px;margin:0 0 8px}
 p,li{line-height:1.7}.lead{font-size:16px;color:var(--muted);margin:0 0 14px}
-nav{display:flex;flex-wrap:wrap;gap:8px}
-nav a{padding:12px 18px;border-radius:999px;background:var(--soft);color:var(--softink);font-weight:700;font-size:15px;text-decoration:none}
+nav{display:grid;gap:8px}
+nav a{display:block;padding:13px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:750;font-size:17px}
+nav small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:2px}
+@media(min-width:620px){nav{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;margin:14px 0;padding:22px}
-.item{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-top:1px solid var(--row);cursor:pointer;line-height:1.55}
-.item:first-of-type{border-top:0}.item input{width:21px;height:21px;accent-color:#8c2b50;flex:none;margin:2px 0 0}
+.row{display:flex;align-items:center;gap:10px;border-top:1px solid var(--row)}
+.item{flex:1;min-width:0;display:flex;align-items:flex-start;gap:12px;padding:13px 0;cursor:pointer;line-height:1.55}
+.item input{width:21px;height:21px;accent-color:#8c2b50;flex:none;margin:2px 0 0}
 .item small{display:block;font-size:14px;color:var(--muted)}
-.item:has(:checked) b{text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}
-.shop{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
-.shop p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.item i{font-style:normal;font-size:13px;font-weight:700;margin-left:6px;padding:2px 7px;border-radius:6px;background:var(--soft);color:var(--softink)}
+.row:has(:checked) b{text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}
+.row:has(:checked) .buy{visibility:hidden}
+.buy{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:999px;background:var(--soft);color:var(--softink);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.adline{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--muted)}.adline b{color:var(--ink)}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.filter button{padding:11px 15px;min-height:44px}
+.filter [aria-pressed=true]{background:#8c2b50;color:#fff}
+[hidden]{display:none!important}.tap{display:inline-flex;align-items:center;min-height:44px;font-weight:700}footer p:last-child a{display:inline-block;padding:10px 0}#quote{scroll-margin-top:16px}.adline+.go{margin-top:4px}.group{scroll-margin-top:12px}
+.card label.date{display:block;font-weight:700;margin-bottom:8px}
+#day{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:17px system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#plan{list-style:none;padding:0;margin:0;display:block}#plan li:first-child{border-top:0}#plan li{padding:10px 0;border-top:1px solid var(--row);line-height:1.55}
+#plan b{display:block}#planbox{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}#say{margin:12px 0 0;font-weight:650}
+.quote{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
+.go{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 18px;border-radius:14px;background:#8c2b50;color:#fff;font-size:17px;font-weight:750;text-align:center;text-decoration:none;line-height:1.4}
 .card .fine{margin:14px 0 0;font-size:14px;color:var(--muted)}
 .links{display:flex;flex-wrap:wrap;gap:10px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:15px;font-weight:650;text-decoration:none}
@@ -41,7 +55,7 @@ nav a{padding:12px 18px;border-radius:999px;background:var(--soft);color:var(--s
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 button{border:0;border-radius:999px;padding:14px 22px;font:700 15px system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;cursor:pointer;background:var(--soft);color:var(--softink)}
 #copy{background:#8c2b50;color:#fff}
-#left{width:100%;min-height:180px;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;resize:vertical}
+#left{width:100%;min-height:240px;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;resize:vertical}
 .card ul{margin:0;padding-left:20px;display:grid;gap:8px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
 caption{text-align:left;font-weight:700;padding-bottom:8px}th,td{text-align:left;padding:10px 8px 10px 0;border-top:1px solid var(--row);vertical-align:top}th{font-weight:650}
@@ -53,15 +67,53 @@ footer{font-size:14px;color:var(--muted);padding-bottom:48px}footer p{margin:0 0
 <main>
 <p class="ad">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 이사 견적 버튼도 광고이며, 신청하면 스드메체크가 수수료를 받습니다.</p>
 <h1>스드메 다음은<br>혼수, 이사, 신혼여행이에요</h1>
-<p class="lead">사거나 계약하기 전에 재고 물어볼 것만 모았어요. 체크한 내용은 이 기기에만 남고 어디로도 보내지 않아요.</p>
-<nav aria-label="이 페이지 목차"><a href="#home">혼수 리스트</a><a href="#move">신혼집 이사</a><a href="#trip">신혼여행</a></nav>
+<p class="lead">사거나 계약하기 전에 재고 물어볼 것만 모았어요. 체크한 내용과 이사 날짜는 이 기기에만 남아요.</p>
+<nav aria-label="이 페이지 목차"><a href="#home">혼수 리스트 25가지<small>이미 있는 건 지우고 남은 것만 보기</small></a><a href="#move">신혼집 이사<small>날짜를 넣으면 할 일 날짜가 나와요</small></a><a href="#trip">신혼여행<small>예약 전 확인할 것, 취소 비용</small></a></nav>
 
 <h2 id="home">혼수 리스트 25가지</h2>
-<p class="lead">이미 있거나 안 사기로 한 것도 체크하세요. 남은 것만 아래에 모아 드려요. 쿠팡 버튼은 검색 화면으로 가고, 특정 제품을 추천하지 않아요.</p>
-<p class="lead"><b>큰 가전은</b> 설치비, 배송비, 폐가전 수거비가 값에 들어 있는지와 보증 기간, AS 접수 방법까지 물어보세요.</p>
-<section class="card" aria-labelledby="pt"><h3 id="pt">정리한 품목 <span id="count">0/25</span></h3><div class="bar" id="prog" role="progressbar" aria-labelledby="pt" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0"><div id="fill"></div></div></section>
-<div id="groups"></div>
-<noscript><p class="card">체크리스트를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+<p class="lead">이미 있거나 안 사기로 한 것은 체크하세요. 쿠팡 버튼은 검색 화면으로 가고, 특정 제품을 추천하지 않아요.</p>
+<noscript><p class="card">골라 보기, 복사, 이사 날짜 계산은 자바스크립트를 켜야 쓸 수 있어요.</p></noscript>
+<section class="card" aria-labelledby="pt"><h3 id="pt">정리한 품목 <span id="count">0/25</span></h3><div class="bar" id="prog" role="progressbar" aria-labelledby="pt" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0"><div id="fill"></div></div>
+<div class="filter" role="group" aria-label="목록 골라 보기"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="left" aria-pressed="false">남은 것만</button><button type="button" data-f="day1" aria-pressed="false">입주 첫날 쓸 것</button></div>
+<p class="note">‘첫날’은 들어간 날 바로 쓰니 이사 전에 사 두면 편한 작은 물건이에요. 스드메체크가 골랐어요.</p></section>
+<div id="groups">
+<section class="card group" id="appliances"><h3>가전</h3><p class="adline"><b>광고</b> 여기서 사면 스드메체크가 수수료를 받아요.</p>
+<div class="row"><label class="item"><input type="checkbox" value="냉장고"><span><b>냉장고</b><small>놓을 자리 폭·깊이·높이, 문이 다 열리는지, 현관과 엘리베이터 통과 폭</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKBN7UBZA" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 냉장고 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="세탁기·건조기"><span><b>세탁기·건조기</b><small>위아래로 쌓을 높이, 배수구와 수도 위치, 문 열리는 방향</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKDLD4PxA" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 세탁기·건조기 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="TV"><span><b>TV</b><small>벽걸이가 되는 벽인지, 소파에서 화면까지 거리</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKDTXnnNs" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 TV 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="에어컨"><span><b>에어컨</b><small>실외기 놓을 자리, 배관 구멍, 전월세라면 집주인 허락</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKZWBSvxk" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 벽걸이 에어컨 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="무선 청소기"><span><b>무선 청소기</b><small>충전대 놓을 자리, 무게, 배터리만 따로 살 수 있는지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKZ5n783M" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 무선 청소기 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="로봇청소기"><span><b>로봇청소기</b><small>문턱 높이, 침대와 소파 밑 높이, 급배수형이면 수도 위치</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKD2g8w8G" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 로봇청소기 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="공기청정기"><span><b>공기청정기</b><small>실제로 쓸 방의 넓이, 필터 값과 교체 주기</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKEayUuzs" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 공기청정기 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="전자레인지·오븐"><span><b>전자레인지·오븐</b><small>주방 수납장 칸 크기, 오븐까지 필요한지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKEiU2he8" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 전자레인지 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="전기밥솥"><span><b>전기밥솥</b><small>두 사람이 한 번에 짓는 양, 뚜껑과 내솥을 씻기 쉬운지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKEuZ7Hvo" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 전기밥솥 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="식기세척기"><span><b>식기세척기</b><small>빌트인 자리와 폭, 전월세라면 설치해도 되는지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKEDpKAh2" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 식기세척기 찾아보기, 광고">쿠팡 ↗</a></div>
+<p class="fine"><b>큰 가전은</b> 설치비, 배송비, 폐가전 수거비가 값에 들어 있는지와 보증 기간, AS 접수 방법까지 물어보세요. <a class="tap" href="/newlywed-appliances/">신혼가전 견적 비교하기</a></p>
+</section>
+<section class="card group" id="furniture"><h3>가구</h3><p class="adline"><b>광고</b> 여기서 사면 스드메체크가 수수료를 받아요.</p>
+<div class="row"><label class="item"><input type="checkbox" value="침대·매트리스"><span><b>침대·매트리스</b><small>방문과 계단 통과 폭, 옆에 남는 통로, 직접 누워 보고 정하기</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKEMa8Fxs" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 퀸 매트리스 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="소파"><span><b>소파</b><small>거실 벽 길이, 현관 통과 폭, 커버를 벗겨 빨 수 있는지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKEUzeXu0" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 2인 소파 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="식탁·의자"><span><b>식탁·의자</b><small>의자를 뺀 상태의 자리, 손님이 올 때 늘릴 수 있는지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKE2GmNXM" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 식탁 세트 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="옷장·행거"><span><b>옷장·행거</b><small>두 사람 옷의 긴 옷 비율, 붙박이장이 있는지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKFaWYj4C" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 행거 찾아보기, 광고">쿠팡 ↗</a></div>
+<p class="fine">큰 가전과 가구는 이사 다음 날부터 받는 게 편해요. <a class="tap" href="#move">이사 날짜로 배송일 보기</a></p>
+</section>
+<section class="card group" id="kitchen"><h3>주방</h3><p class="adline"><b>광고</b> 여기서 사면 스드메체크가 수수료를 받아요.</p>
+<div class="row" data-day1><label class="item"><input type="checkbox" value="그릇"><span><b>그릇</b><i>첫날</i><small>식기세척기에 넣어도 되는지, 깨졌을 때 낱개로 살 수 있는지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKFja3uOy" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 그릇 세트 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="냄비·프라이팬"><span><b>냄비·프라이팬</b><small>인덕션에서 되는지, 수납장 깊이</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKFrxKtKm" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 냄비 세트 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row" data-day1><label class="item"><input type="checkbox" value="수저"><span><b>수저</b><i>첫날</i><small>손님용까지 몇 벌이 필요한지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKFECUdcO" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 수저 세트 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="칼·도마"><span><b>칼·도마</b><small>고기용과 채소용을 나눌지, 도마를 세워 말릴 자리</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKFNoRuIm" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 칼·도마 찾아보기, 광고">쿠팡 ↗</a></div>
+</section>
+<section class="card group" id="living"><h3>침구·욕실·생활</h3><p class="adline"><b>광고</b> 여기서 사면 스드메체크가 수수료를 받아요.</p>
+<div class="row" data-day1><label class="item"><input type="checkbox" value="이불·베개"><span><b>이불·베개</b><i>첫날</i><small>매트리스 크기와 두께, 집 세탁기에 들어가는지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKFVi0WRw" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 퀸 이불 세트 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row" data-day1><label class="item"><input type="checkbox" value="수건"><span><b>수건</b><i>첫날</i><small>하루에 쓰는 장수와 빨래 주기로 필요한 수 계산</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKF3IatFY" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 호텔 수건 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row" data-day1><label class="item"><input type="checkbox" value="커튼·블라인드"><span><b>커튼·블라인드</b><i>첫날</i><small>창문 폭과 천장에서 바닥까지 높이, 달기 전에 못을 박아도 되는지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKGb3pp9M" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 암막 커튼 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="빨래 건조대"><span><b>빨래 건조대</b><small>건조기가 있으면 작은 것으로 충분한지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKGkhcZLE" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 빨래 건조대 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row"><label class="item"><input type="checkbox" value="분리수거함"><span><b>분리수거함</b><small>집 앞 분리배출 품목 수, 놓을 자리</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKGsE8hLU" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 분리수거함 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row" data-day1><label class="item"><input type="checkbox" value="멀티탭"><span><b>멀티탭</b><i>첫날</i><small>전열 가전은 벽 콘센트에 바로 꽂기, 선 길이</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKGAVcEqi" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 멀티탭 찾아보기, 광고">쿠팡 ↗</a></div>
+<div class="row" data-day1><label class="item"><input type="checkbox" value="공구"><span><b>공구</b><i>첫날</i><small>전동 드라이버와 수평계 정도면 되는지</small></span></label><a class="buy" href="https://link.coupang.com/a/jGKGJtxbGK" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 공구 세트 찾아보기, 광고">쿠팡 ↗</a></div>
+</section>
+</div>
+<p id="none" class="card" hidden>여기에는 남은 것이 없어요.</p>
 <section class="card"><h3>아직 남은 것</h3><p class="note" style="margin-top:0">복사해서 둘이 쓰는 메모나 카톡에 붙여 두세요.</p>
 <textarea id="left" readonly aria-label="아직 남은 혼수 목록"></textarea>
 <div class="actions"><button id="copy" type="button">남은 것 복사하기</button><button id="reset" type="button">처음부터 다시</button></div>
@@ -69,17 +121,23 @@ footer{font-size:14px;color:var(--muted);padding-bottom:48px}footer p{margin:0 0
 
 <h2 id="move">신혼집 이사</h2>
 <p class="lead">두 집 짐을 합치는 이사는 출발지가 두 곳일 때가 많아요. 견적을 받을 때 처음부터 두 곳이라고 말해 두세요.</p>
+<section class="card"><label class="date" for="day">이사 날짜를 넣어 보세요</label><input type="date" id="day">
+<p id="say" aria-live="polite" hidden></p>
+<div class="quote" id="later" hidden><div class="actions" style="margin-top:0"><button id="ics" type="button">신청 시작일 캘린더에 넣기</button></div><p class="fine">그동안 <a class="tap" href="/newlywed-moving/">이사 견적 요청서 만들기</a>로 짐과 두 집 조건을 적어 두세요.</p></div>
+<div class="quote" id="quote"><p class="adline"><b>광고</b> 이 버튼으로 한 견적 신청이 승인되면 스드메체크가 수수료를 받아요. 이름과 전화번호, 주소가 다이사와 이사업체 등에 전달돼요.</p>
+<a class="go" href="https://replyalba.com/pt/YHMO6zMznU" rel="sponsored noopener noreferrer" target="_blank">다이사에서 이사 견적 신청하기</a>
+<ul class="fine">
+<li>이사가 90일 안으로 정해졌을 때 신청하세요. 당일 이사나 짐이 적은 이사는 취소될 수 있어요.</li>
+<li>이름, 휴대폰 번호, 출발지와 도착지 주소, 이사 날짜는 상담대행사와 제휴사에도 전달돼요. 광고 문자가 올 수 있으니 신청 화면의 약관을 읽고 정하세요.</li>
+<li>다이사는 이사업체를 비교하게 해 주는 중개 플랫폼이에요. 스드메체크가 업체를 확인하거나 추천하는 건 아니에요. 견적을 받으면 아래 내용과 허가 여부를 확인하세요.</li></ul></div>
+<div id="planbox" hidden><h3>이 날짜로 본 할 일</h3><ul id="plan"></ul>
+<div class="actions"><button id="pcopy" type="button">일정 복사하기</button><a class="tap" id="up" href="#quote">견적 신청 버튼으로</a></div><p id="pmsg" class="note" aria-live="polite"></p></div></section>
 <section class="card"><h3>견적 받을 때</h3><ul>
 <li><b>짐과 작업 조건을 견적서에 적어 달라고 하세요.</b> 차량 종류와 대수, 작업 인원, 포장과 정리 범위, 사다리차 같은 장비, 운임 합계와 내역이에요.</li>
-<li><b>허가받은 업체인지 확인하세요.</b> 전국화물자동차운송주선사업연합회(kffa.or.kr)에서 찾아보거나 시·군·구청에 물어보면 돼요.</li>
+<li><b>허가받은 업체인지 확인하세요.</b> 허가이사.org에서 찾아보거나 시·군·구청에 물어보면 돼요.</li>
 <li><b>새 가전·가구 배송일은 이사 다음 날 이후로 잡는 게 편해요.</b> 이삿짐과 설치 기사가 겹치지 않아요.</li>
 </ul>
-<div class="shop"><p><b style="color:var(--ink)">광고</b> 이 버튼으로 견적을 신청하면 스드메체크가 수수료를 받아요.</p>
-<div class="links"><a href="https://replyalba.com/pt/YHMO6zMznU" rel="sponsored noopener noreferrer" target="_blank">다이사에서 이사 견적 신청하기</a></div>
-<ul class="fine">
-<li>이사 날짜가 90일 안으로 정해졌을 때 신청하세요. 당일 이사나 짐이 적은 이사는 신청해도 취소될 수 있어요.</li>
-<li>이름, 휴대폰 번호, 출발지와 도착지 주소, 이사 날짜가 다이사와 이사업체, 상담대행사, 제휴사 등에 전달돼요. 견적 연락 외에 광고 문자도 올 수 있으니 신청 화면의 약관을 읽고 정하세요.</li>
-<li>다이사가 연결하는 이사업체를 스드메체크가 확인하거나 추천하는 건 아니에요. 견적을 받으면 견적서 내용과 허가 여부를 위 설명대로 확인하세요.</li></ul></div></section>
+<p class="fine">두 집 짐을 한 번에 물어볼 때는 <a class="tap" href="/newlywed-moving/">이사 견적 요청서 만들기</a>를 쓰면 빠뜨리지 않아요.</p></section>
 <section class="card"><div class="scroll"><table><caption>업체가 이사를 취소하면 받는 배상 (이사화물 표준약관)</caption>
 <thead><tr><th scope="col">업체가 알린 때</th><th scope="col">배상</th></tr></thead><tbody>
 <tr><td>이사 2일 전까지</td><td>계약금의 2배</td></tr><tr><td>이사 하루 전</td><td>계약금의 4배</td></tr><tr><td>이사 당일</td><td>계약금의 6배</td></tr><tr><td>당일에도 연락 없음</td><td>계약금의 10배</td></tr></tbody></table></div>
@@ -101,76 +159,74 @@ footer{font-size:14px;color:var(--muted);padding-bottom:48px}footer p{margin:0 0
 <section class="card"><div class="scroll"><table><caption>해외 패키지여행을 내가 취소할 때 내는 돈 (일반 기준)</caption>
 <thead><tr><th scope="col">취소를 알린 때</th><th scope="col">배상</th></tr></thead><tbody>
 <tr><td>출발 30일 전까지</td><td>없음, 계약금 환급</td></tr><tr><td>29~20일 전</td><td>여행요금의 10%</td></tr><tr><td>19~10일 전</td><td>여행요금의 15%</td></tr><tr><td>9~8일 전</td><td>여행요금의 20%</td></tr><tr><td>7~1일 전</td><td>여행요금의 30%</td></tr><tr><td>출발 당일</td><td>여행요금의 50%</td></tr></tbody></table></div>
-<p class="note">여행사가 취소할 때도 같은 비율로 배상해요. 항공권과 숙소를 따로 예약했다면 각 예약처 규정을 따라요. 근거: 찾기쉬운 생활법령정보 <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/894/2-3-3-12/parsed/content.view.html" target="_blank" rel="noopener">여행계약의 변경</a> (2026-12-22 확인)</p></section>
+<p class="note">본인이 아파서 못 가거나 3촌 이내 가족이 사망한 때, 여행사 잘못으로 일정대로 못 갈 때처럼 배상 없이 취소할 수 있는 경우도 있어요. 전체 목록은 아래 근거에서 보세요. 여행사가 취소할 때도 같은 비율로 배상하지만, 최소 인원이 안 모여 취소할 때는 기준이 달라요. 항공권과 숙소를 따로 예약했다면 각 예약처 규정을 따라요. 근거: 찾기쉬운 생활법령정보 <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/894/2-3-3-12/parsed/content.view.html" target="_blank" rel="noopener">여행계약의 변경</a> (2026-12-22 확인)</p></section>
 </main>
 <footer>
 <p><b>수익 구조</b> 이 페이지의 쿠팡 버튼은 제휴 링크예요. 눌러서 구매하면 스드메체크가 수수료를 받아요. 이사 견적 버튼도 광고 링크이고, 신청이 승인되면 건당 수수료를 받아요. 스드메 가격 비교와 견적 검사기에는 제휴 링크가 없고, 업체에게 돈을 받고 가격이나 순서를 바꾸지 않아요.</p>
-<p><b>개인정보</b> 체크한 내용은 이 브라우저에만 저장돼요. 스드메체크는 쿠키를 쓰지 않고, 방문 수만 Cloudflare 웹 분석으로 쿠키 없이 세요. 쿠팡으로 이동하면 쿠팡이 자체 쿠키를 쓸 수 있어요. 이사 견적 신청은 다이사 신청 화면(광고 중개사 리플알바 사이트)에서 이뤄지고, 거기에 넣은 정보는 다이사와 리플알바가 받아요. 그쪽 사이트도 자체 쿠키를 쓸 수 있어요.</p>
-<p><a href="/">스드메 견적 검사기</a> · <a href="/compare.html">공개 가격 비교</a> · <a href="/wedding-checklist/">결혼 준비 순서·체크리스트</a> · <a href="/marriage-grant/">결혼지원금 2027</a> · <a href="/photo-checklist/">웨딩촬영 준비물</a> · <a href="/newlywed-appliances/">신혼가전 견적 비교</a></p>
+<p><b>개인정보</b> 체크한 내용과 이사 날짜는 이 브라우저에만 저장돼요. 스드메체크는 쿠키를 쓰지 않고, 방문 수만 Cloudflare 웹 분석으로 쿠키 없이 세요. 쿠팡으로 이동하면 쿠팡이 자체 쿠키를 쓸 수 있어요. 이사 견적 신청은 다이사 신청 화면(광고 중개사 리플알바 사이트)에서 이뤄지고, 거기에 넣은 정보는 다이사와 리플알바가 받아요. 그쪽 사이트도 자체 쿠키를 쓸 수 있어요.</p>
+<p><a href="/">스드메 견적 검사기</a> · <a href="/compare.html">공개 가격 비교</a> · <a href="/wedding-checklist/">결혼 준비 순서·체크리스트</a> · <a href="/marriage-grant/">결혼지원금 2027</a> · <a href="/newlywed-dishes/">신혼그릇 구성</a> · <a href="/newlywed-moving/">신혼집 이사</a> · <a href="/photo-checklist/">웨딩촬영 준비물</a> · <a href="/newlywed-appliances/">신혼가전 견적 비교</a></p>
 </footer>
 <script>
 "use strict";
-const C="https://link.coupang.com/a/";
-const GROUPS=[
-["가전",[
-["냉장고","놓을 자리 폭·깊이·높이, 문이 다 열리는지, 현관과 엘리베이터 통과 폭",["냉장고","jGKBN7UBZA"]],
-["세탁기·건조기","위아래로 쌓을 높이, 배수구와 수도 위치, 문 열리는 방향",["세탁기·건조기","jGKDLD4PxA"]],
-["TV","벽걸이가 되는 벽인지, 소파에서 화면까지 거리",["TV","jGKDTXnnNs"]],
-["에어컨","실외기 놓을 자리, 배관 구멍, 전월세라면 집주인 허락",["벽걸이 에어컨","jGKZWBSvxk"]],
-["무선 청소기","충전대 놓을 자리, 무게, 배터리만 따로 살 수 있는지",["무선 청소기","jGKZ5n783M"]],
-["로봇청소기","문턱 높이, 침대와 소파 밑 높이, 급배수형이면 수도 위치",["로봇청소기","jGKD2g8w8G"]],
-["공기청정기","실제로 쓸 방의 넓이, 필터 값과 교체 주기",["공기청정기","jGKEayUuzs"]],
-["전자레인지·오븐","주방 수납장 칸 크기, 오븐까지 필요한지",["전자레인지","jGKEiU2he8"]],
-["전기밥솥","두 사람이 한 번에 짓는 양, 뚜껑과 내솥을 씻기 쉬운지",["전기밥솥","jGKEuZ7Hvo"]],
-["식기세척기","빌트인 자리와 폭, 전월세라면 설치해도 되는지",["식기세척기","jGKEDpKAh2"]]]],
-["가구",[
-["침대·매트리스","방문과 계단 통과 폭, 옆에 남는 통로, 직접 누워 보고 정하기",["퀸 매트리스","jGKEMa8Fxs"]],
-["소파","거실 벽 길이, 현관 통과 폭, 커버를 벗겨 빨 수 있는지",["2인 소파","jGKEUzeXu0"]],
-["식탁·의자","의자를 뺀 상태의 자리, 손님이 올 때 늘릴 수 있는지",["식탁 세트","jGKE2GmNXM"]],
-["옷장·행거","두 사람 옷의 긴 옷 비율, 붙박이장이 있는지",["행거","jGKFaWYj4C"]]]],
-["주방",[
-["그릇","식기세척기에 넣어도 되는지, 깨졌을 때 낱개로 살 수 있는지",["그릇 세트","jGKFja3uOy"]],
-["냄비·프라이팬","인덕션에서 되는지, 수납장 깊이",["냄비 세트","jGKFrxKtKm"]],
-["수저","손님용까지 몇 벌이 필요한지",["수저 세트","jGKFECUdcO"]],
-["칼·도마","고기용과 채소용을 나눌지, 도마를 세워 말릴 자리",["칼·도마","jGKFNoRuIm"]]]],
-["침구·욕실·생활",[
-["이불·베개","매트리스 크기와 두께, 집 세탁기에 들어가는지",["퀸 이불 세트","jGKFVi0WRw"]],
-["수건","하루에 쓰는 장수와 빨래 주기로 필요한 수 계산",["호텔 수건","jGKF3IatFY"]],
-["커튼·블라인드","창문 폭과 천장에서 바닥까지 높이, 달기 전에 못을 박아도 되는지",["암막 커튼","jGKGb3pp9M"]],
-["빨래 건조대","건조기가 있으면 작은 것으로 충분한지",["빨래 건조대","jGKGkhcZLE"]],
-["분리수거함","집 앞 분리배출 품목 수, 놓을 자리",["분리수거함","jGKGsE8hLU"]],
-["멀티탭","전열 가전은 벽 콘센트에 바로 꽂기, 선 길이",["멀티탭","jGKGAVcEqi"]],
-["공구","전동 드라이버와 수평계 정도면 되는지",["공구 세트","jGKGJtxbGK"]]]]
-];
-const KEY="sdm-next-v1",$=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
-let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
-if(!Array.isArray(saved))saved=[];
-const boxes=[];
-for(const [group,items] of GROUPS){
-  const card=el("section","card");card.append(el("h3","",group));
-  const links=el("div","links");
-  for(const [name,tip,[label,code]] of items){
-    const row=el("label","item"),cb=el("input"),txt=el("span");
-    cb.type="checkbox";cb.checked=saved.includes(name);cb.addEventListener("change",refresh);boxes.push({name,tip,cb});
-    txt.append(el("b","",name),el("small","",tip));row.append(cb,txt);card.append(row);
-    const a=el("a","",label+" ↗");a.href=C+code;a.target="_blank";a.rel="sponsored noopener noreferrer";links.append(a);
-  }
-  const shop=el("div","shop");shop.append(el("p","","쿠팡에서 찾아보기 (제휴 링크, 구매하면 수수료를 받아요)"),links);card.append(shop);$("groups").append(card);
+const KEY="sdm-next-v1",DAYKEY="sdm-move-v1",$=id=>document.getElementById(id);
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const rows=[...document.querySelectorAll(".row")].map(el=>({el,cb:el.querySelector("input"),name:el.querySelector("b").textContent,tip:el.querySelector("small").textContent}));
+const saved=load(KEY);if(Array.isArray(saved))rows.forEach(r=>r.cb.checked=saved.includes(r.name));
+let mode="all",hideTimer;
+function show(){
+  rows.forEach(r=>r.el.hidden=mode==="left"&&r.cb.checked||mode==="day1"&&!("day1" in r.el.dataset));
+  document.querySelectorAll(".group").forEach(g=>g.hidden=!g.querySelector(".row:not([hidden])"));
+  $("none").hidden=rows.some(r=>!r.el.hidden);
 }
 function refresh(){
-  const done=boxes.filter(b=>b.cb.checked),left=boxes.filter(b=>!b.cb.checked);
-  $("count").textContent=done.length+"/"+boxes.length;
-  $("fill").style.width=done.length/boxes.length*100+"%";
+  const done=rows.filter(r=>r.cb.checked),left=rows.filter(r=>!r.cb.checked);
+  $("count").textContent=done.length+"/"+rows.length;
+  $("fill").style.width=done.length/rows.length*100+"%";
   $("prog").setAttribute("aria-valuenow",done.length);
-  $("left").value=left.length?"[아직 남은 혼수]\n"+left.map(b=>"- "+b.name+": "+b.tip).join("\n"):"모두 정리했어요.";
-  try{localStorage.setItem(KEY,JSON.stringify(done.map(b=>b.name)))}catch{}
+  $("left").style.height="";$("left").value=left.length?"[아직 남은 혼수]\n"+left.map(r=>"- "+r.name+": "+r.tip).join("\n"):"모두 정리했어요.";
+  save(KEY,done.map(r=>r.name));
 }
+rows.forEach(r=>r.cb.addEventListener("change",()=>{refresh();clearTimeout(hideTimer);if(mode==="left")hideTimer=setTimeout(()=>{const i=rows.findIndex(x=>x.cb===document.activeElement);show();if(i>=0&&rows[i].el.hidden){const n=rows.slice(i).concat(rows.slice(0,i).reverse()).find(x=>!x.el.hidden);if(n)n.cb.focus({preventScroll:true})}},1500)}));
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{
+  mode=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));show();
+}));
 $("copy").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText($("left").value);$("msg").textContent="복사했어요."}
   catch{$("left").focus();$("left").select();$("msg").textContent="글을 선택해 뒀어요. 직접 복사해 주세요."}
 });
-$("reset").addEventListener("click",()=>{if(!confirm("체크를 모두 지울까요?"))return;boxes.forEach(b=>b.cb.checked=false);refresh();$("msg").textContent="체크를 모두 지웠어요."});
-refresh();
+$("reset").addEventListener("click",()=>{if(!confirm("체크를 모두 지울까요?"))return;rows.forEach(r=>r.cb.checked=false);refresh();show();$("msg").textContent="체크를 모두 지웠어요."});
+
+const DAY=864e5,WD="일월화수목금토",now=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())};
+const fmt=n=>{const d=new Date(n);return (d.getUTCFullYear()!==new Date().getFullYear()?d.getUTCFullYear()+"년 ":"")+(d.getUTCMonth()+1)+"월 "+d.getUTCDate()+"일("+WD[d.getUTCDay()]+")"};
+let planText="";
+function plan(){
+  const v=$("day").value,d=v?Date.parse(v+"T00:00:00Z"):NaN,left=Math.round((d-now())/DAY),ok=left>=0&&left<=730;
+  $("planbox").hidden=!ok;$("say").hidden=!v;$("quote").hidden=!!v&&(!ok||left>90||left===0);$("later").hidden=!(ok&&left>90);$("up").hidden=!ok||$("quote").hidden;$("pmsg").textContent="";
+  if(!v)return;
+  if(!ok){$("say").textContent=left<0?"지난 날짜예요. 이사할 날짜를 넣어 주세요.":"2년 안의 날짜를 넣어 주세요.";return}
+  $("say").textContent=left===0?"오늘 이사예요. 견적 신청은 당일 이사를 받지 않을 수 있어 버튼을 뺐어요."
+    :left>90?"이사까지 "+left+"일 남았어요. 90일보다 멀면 견적 신청이 취소될 수 있어요. "+fmt(d-90*DAY)+"부터 신청하세요."
+    :left>42?"이사까지 "+left+"일 남았어요. 지금부터 견적을 받을 수 있어요."
+    :left>=28?"이사까지 "+left+"일 남았어요. 견적을 비교하고 계약할 때예요."
+    :"이사까지 "+left+(left<=7?"일 남았어요. 업체에 전화해 그날 이사가 되는지부터 물어보세요.":"일 남았어요. 원하는 날이 찼을 수 있으니 견적부터 받으세요.");
+  const L=[];
+  L.push(["전월세 계약한 날부터 30일 안","임대차 신고(보증금 6천만 원이나 월세 30만 원 초과). 이사보다 기한이 먼저 올 수 있어요"]);
+  if(left>90)L.push([fmt(d-90*DAY)+"부터","이사 견적 신청하기"]);
+  if(left>=28)L.push(["늦어도 "+fmt(d-28*DAY)+"까지","견적 세 곳을 비교하고 계약하기(스드메체크 권장)"]);
+  if(left>=1)L.push([fmt(d-DAY)+"까지","내가 취소하면 계약금만큼 물어요. 당일에는 2배예요(표준약관 계약)"]);
+  L.push([fmt(d),"이사하는 날. 짐 상태를 사진으로 남기기"],[fmt(d+DAY)+"부터","새 가전과 가구 배송받기"],[fmt(d+14*DAY)+"까지","전입신고. 전월세라면 확정일자도 같이"],[fmt(d+30*DAY)+"까지","파손이나 분실을 업체에 알리기"]);
+  $("plan").replaceChildren(...L.map(([a,b])=>{const li=document.createElement("li"),s=document.createElement("b");s.textContent=a;li.append(s,b);return li}));
+  planText="[신혼집 이사 일정]\n"+L.map(x=>"- "+x.join(": ")).join("\n")+"\n다시 보기: https://sdmcheck.kr/next/#move";
+}
+$("day").addEventListener("input",()=>{plan();save(DAYKEY,$("day").value)});
+$("ics").addEventListener("click",()=>{
+  const d=Date.parse($("day").value+"T00:00:00Z")-90*DAY,f=n=>new Date(n).toISOString().slice(0,10).replaceAll("-","");
+  const a=document.createElement("a"),u=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//sdmcheck.kr//next//KO","BEGIN:VEVENT","UID:move-"+f(d)+"@sdmcheck.kr","DTSTAMP:"+f(Date.now())+"T000000Z","DTSTART;VALUE=DATE:"+f(d),"DTEND;VALUE=DATE:"+f(d+DAY),"SUMMARY:이사 견적 신청 시작","DESCRIPTION:https://sdmcheck.kr/next/#move","END:VEVENT","END:VCALENDAR",""].join("\r\n")],{type:"text/calendar"}));
+  a.href=u;a.download="move.ics";a.click();setTimeout(()=>URL.revokeObjectURL(u),1e4);
+});
+$("pcopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(planText);$("pmsg").textContent="복사했어요."}catch{$("pmsg").textContent="복사하지 못했어요. 위 일정을 길게 눌러 직접 복사해 주세요."}});
+const day=load(DAYKEY);if(/^\d{4}-\d\d-\d\d$/.test(day)&&Date.parse(day)>=now())$("day").value=day;
+refresh();show();plan();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "354298f8ef5e4e84ac72db4cfffef2d9"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

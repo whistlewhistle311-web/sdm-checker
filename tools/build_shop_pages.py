@@ -71,7 +71,8 @@ HEAD = """<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name=
 <div class="top"><a class="logo" href="/">스드메체크</a><a class="pill" href="/s/">샵별 가격</a></div>"""
 
 FOOT = """<footer><p>출처: 한국소비자원 참가격 '결혼서비스 중요정보 공개'에 각 결혼준비대행 업체가 낸 자료예요. 가격은 원문을 고치지 않고 옮겼고, 업체가 자료를 고치면 달라질 수 있어요. 성수기·요일·시간대·구성에 따라 실제 계약 금액은 다를 수 있으니 최신 정보는 <a href="https://www.price.go.kr/" rel="noopener">참가격</a>에서 확인하세요.</p>
-<p>스드메체크는 특정 웨딩 업체나 대행사와 관계가 없고, 이 페이지는 광고가 아니에요. 자료 기준일 {today}.</p></footer></div></body></html>"""
+<p>스드메체크는 특정 웨딩 업체나 대행사와 관계가 없고, 이 페이지는 광고가 아니에요. 자료 기준일 {today}.</p>
+<p><a href="/next/">계약 뒤 준비: 혼수 체크리스트·신혼집 이사·신혼여행</a> (제휴 광고가 있는 페이지)</p></footer></div></body></html>"""
 
 
 def cf_token():
@@ -165,7 +166,7 @@ def main():
         encoding="utf-8")
     # 사이트맵
     t = TODAY.isoformat()
-    urls = [SITE + "/", SITE + "/compare.html", SITE + "/checklist.html", SITE + "/wedding-checklist/", SITE + "/photo-checklist/", SITE + "/newlywed-appliances/", SITE + "/marriage-grant/", SITE + "/sdm-cost/", SITE + "/helper-fee/", SITE + "/next/", SITE + "/s/"] + [SITE + url(x) for x in V]
+    urls = [SITE + "/", SITE + "/compare.html", SITE + "/checklist.html", SITE + "/wedding-checklist/", SITE + "/photo-checklist/", SITE + "/newlywed-appliances/", SITE + "/marriage-grant/", SITE + "/newlywed-dishes/", SITE + "/newlywed-moving/", SITE + "/sdm-cost/", SITE + "/helper-fee/", SITE + "/next/", SITE + "/s/"] + [SITE + url(x) for x in V]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{t}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
