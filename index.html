@@ -59,6 +59,7 @@ button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 .logo{font-weight:800;font-size:21px;color:var(--accent);text-decoration:none;letter-spacing:-.03em}
 .pill-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--pill);background:var(--soft);color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
 
+@media (max-width:359px){.bar{gap:6px;padding:0 4px}.pill-link{padding:0 11px;font-size:14px}}
 header.top{display:grid;gap:10px;padding:8px 8px 18px;max-width:40em}
 .lede{font-size:17px;line-height:1.55;color:var(--muted)}
 .basis{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);padding:12px 8px 20px}
@@ -72,7 +73,7 @@ header.top{display:grid;gap:10px;padding:8px 8px 18px;max-width:40em}
 .qempty{background:var(--bg);border-radius:var(--r-in);padding:16px 18px;color:var(--muted);font-size:15px}
 .qout{display:grid;gap:10px}
 .qbig{font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.04em}
-.qmore{font-weight:700;font-size:15px;text-decoration:none;padding:6px 0;justify-self:start}
+.qmore{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;text-decoration:none;justify-self:start}
 @media (prefers-reduced-motion:no-preference){.qout.rise{animation:rise .35s ease-out}@keyframes rise{from{transform:translateY(8px)}to{transform:none}}}
 @media (min-width:900px){.quick{max-width:none}.quick .qwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}}
 
@@ -117,6 +118,12 @@ header.top{display:grid;gap:10px;padding:8px 8px 18px;max-width:40em}
 .sgrid button{border:none;background:var(--paper);border-radius:16px;padding:10px 12px;text-align:left;cursor:pointer;display:grid;gap:1px;color:var(--ink)}
 .sgrid b{font-size:15px;overflow-wrap:anywhere}
 .sgrid span{font-size:12.5px;color:var(--muted)}
+/* 글 목록: 이름 + 대표 숫자 + 얻는 것 한 줄 */
+.guides{margin-top:40px;padding:0 8px;display:grid;gap:14px}.guides h3{margin-top:6px}
+.sgrid a{background:var(--paper);border-radius:16px;padding:14px;display:grid;gap:4px;align-content:start;color:var(--ink);text-decoration:none}
+.sgrid a b{color:var(--muted);font-size:14px}.sgrid a strong{font-size:19px;font-weight:800;letter-spacing:-.04em;line-height:1.3;color:var(--accent)}.sgrid a span{font-size:13.5px;line-height:1.45}
+.gmore{display:flex;flex-wrap:wrap;gap:8px}.gmore a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--pill);background:var(--soft);color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none}
+.sgrid a:hover,.gmore a:hover{background:var(--accent-soft)}
 .ssrc{font-size:12.5px;color:var(--muted)}
 .ssrc b{color:var(--ink)}
 @media (max-width:599px){.shop{gap:12px;padding-top:20px}.shop h1{font-size:30px}.shop .lede{font-size:15px}}
@@ -292,6 +299,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       <div class="scats" id="shopCats" role="group" aria-label="구분"></div>
       <div id="shopOut" aria-live="polite"><p class="snote">불러오는 중이에요…</p></div>
       <p class="ssrc">출처 <b>한국소비자원 참가격</b> · 대행사별 공개일이 달라요 · 검색어는 저장 안 해요 · <a href="/s/">샵별 가격 전체 보기</a></p>
+      <a class="qmore" href="#guides">예식장·신혼여행 비용도 계산하기 ↓</a>
     </div>
     <div class="shortcuts" id="shopShort" hidden>
       <p>대행사 여러 곳에 올라온 샵</p>
@@ -388,7 +396,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
         <button type="button" class="btn primary big" id="applyBtn" data-apply>연락처 없이 무료 검토 신청</button>
         <p class="note" style="margin-top:8px">이름·전화번호·이메일 없이 접수해요. 검토 번호가 나오고, 이틀 안팎으로 그 번호의 주소에 검토 결과가 올라와요. 주소는 꼭 복사해 두세요.</p>
       </div>
-      <details class="more review-example" style="border:1px dashed var(--muted);border-radius:12px;padding:4px 18px;margin:8px 0 12px;background:var(--bg)">
+      <details class="more review-example" id="reviewExample" style="border:1px dashed var(--muted);border-radius:12px;padding:4px 18px;margin:8px 0 12px;background:var(--bg)">
         <summary>무료 검토 결과 예시 보기 (가상 사례)</summary>
         <p style="margin:6px 0 6px;font-weight:700;color:var(--warn)">예시예요. 실제 신청하신 분의 견적이 아닙니다.</p>
         <p style="margin:0 0 14px;color:var(--muted)">내 견적도 지역·항목·금액만 넣으면 이렇게 정리해 드려요. 이름·연락처는 안 받아요. 검토 번호가 나오고, 이틀 안팎으로 그 번호의 주소에 결과가 올라와요.</p>
@@ -423,6 +431,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
         </ol>
 
         <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">출처: 한국소비자원 참가격 결혼서비스 지역별 가격(2026년 9월 조사분, 2026-11-04 확인. 위 검사기는 8월 조사분이라 숫자가 조금 다를 수 있어요. 표본 패키지 566건, 원본 109건, 피팅비 152건, 얼리스타트 145건, 헬퍼 166건). 가격은 바뀔 수 있고 성수기·비수기에 따라 실제 금액이 달라요. 최신 정보는 <a href="https://www.price.go.kr/tprice/portal/wedding/areaStatisticDetailSDM.do" target="_blank" rel="noopener">참가격</a>(price.go.kr)에서 확인하세요. 공정위 시정 내용: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=156659944" target="_blank" rel="noopener">정책브리핑(korea.kr) 2024-11-12</a></p>
+        <div class="apply-here" style="margin:0 0 14px"><button type="button" class="btn primary big" id="exApply" data-apply>연락처 없이 무료 검토 신청</button></div>
       </details>
       <div class="actions">
         <button type="button" class="btn" id="copyQs">질문 복사</button>
@@ -438,6 +447,36 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     <p>비교 결과는 총액만 넣으면 바로 나와요. 검토 결과를 글로 받고 싶으면 무료 검토를 신청하세요. 검토 번호가 나오고, 이틀 안팎으로 그 번호의 주소에 검토 결과가 올라와요.</p>
     <a class="go" href="#pkg" id="applyJump">총액 넣고 검토 신청하기</a>
     <p class="small">이름·전화번호·이메일은 받지 않아요. 지역·금액·고른 항목 요약과 검토 번호만 보내요. 견적서 사진을 같이 보여 주고 싶으면 인스타그램 <a href="/dm/" target="_blank" rel="noopener" style="color:inherit">@sdm.check</a> DM도 돼요(이름·연락처·계약번호는 가려 주세요).</p>
+  </section>
+
+  <section class="guides" id="guides" aria-labelledby="guideH">
+    <h2 id="guideH">결혼 비용과 날짜, 바로 계산해 보기</h2>
+    <p class="lede">금액·날짜를 넣거나 순서를 고르면 우리 결혼식에 맞게 나와요.</p>
+    <div class="sgrid">
+      <a href="/wedding-cost/"><b>결혼식 비용 계산</b><strong>평균 2,171만원</strong><span>예식장+스드메 전국 평균. 신혼여행까지 더해 보기</span></a>
+      <a href="/wedding-hall-cost/"><b>예식장 비용</b><strong>가운데 값 1,540만원</strong><span>지역별 식대·대관료, 취소 위약금 계산</span></a>
+      <a href="/sdm-cost/"><b>스드메 비용</b><strong>가운데 값 300만원</strong><span>지역별 금액과 추가금 더한 예산</span></a>
+      <a href="/honeymoon-cost/"><b>신혼여행 비용</b><strong>여행지 8곳 가격</strong><span>얼마쯤 드는지, 지금 취소하면 낼 돈</span></a>
+      <a href="/wedding-checklist/"><b>결혼 준비 순서</b><strong>할 일 32가지</strong><span>예식일을 넣으면 할 일마다 날짜가 나와요</span></a>
+      <a href="/wedding-fair/"><b>박람회 계약 취소</b><strong>계약서 받고 14일</strong><span>취소가 되는 계약인지, 마지막 날은 언제인지</span></a>
+      <a href="/marriage-grant/"><b>결혼지원금 2027</b><strong>부부 100만원 예정</strong><span>신고 날짜와 지역으로 예정 금액 계산</span></a>
+      <a href="/wedding-ceremony-order/"><b>식순·사회자 대본</b><strong>식순표+대본</strong><span>순서를 고르면 바로 만들어져요</span></a>
+    </div>
+    <p class="ssrc">결혼식·예식장·스드메 금액은 <b>한국소비자원 참가격</b> 2026년 10월 전국 값이에요(위 견적 검사기는 8월 조사분). 바뀔 수 있으니 최신 값은 <a href="https://www.price.go.kr/" target="_blank" rel="noopener">참가격</a>에서 확인하세요. 결혼지원금은 근거 법 심사 중이라 달라질 수 있어요.</p>
+    <h3>항목별로 보기</h3>
+    <div class="gmore">
+      <a href="/quote-pdf/">받은 견적서 보는 법</a>
+      <a href="/helper-fee/">헬퍼비</a>
+      <a href="/wedding-planner-cost/">플래너 비용</a>
+      <a href="/wedding-snap-cost/">본식스냅</a>
+      <a href="/wedding-makeup-cost/">웨딩메이크업</a>
+      <a href="/second-dress/">2부 드레스</a>
+      <a href="/parents-hanbok/">혼주 한복·메이크업</a>
+      <a href="/photo-checklist/">촬영 준비물</a>
+      <a href="/newlywed-appliances/">신혼가전 견적</a>
+      <a href="/newlywed-dishes/">신혼그릇</a>
+      <a href="/newlywed-moving/">신혼집 이사</a>
+    </div>
   </section>
 
   <section class="faq" aria-labelledby="faqH">
@@ -761,6 +800,7 @@ function renderQuick(s,r,used,note){
     <p class="note">위치만으로는 모르는 것(따로 붙을 수 있는 항목, 표준약관 권고 기준으로 확인할 점, 상담 때 물어볼 말)을 글로 정리해 보통 이틀 안에 검토 번호 페이지로 올려 드려요.</p></div>
     <button type="button" class="btn primary big" data-apply>연락처 없이 무료 검토 신청</button>
     <p class="note" style="text-align:center">지금은 무료 · 이름·전화번호·이메일 안 받아요<br>결과 요약(지역·금액·항목)과 검토 번호만 보내요</p>
+    <a class="qmore" href="#reviewExample" data-example>어떤 글을 받는지 예시 먼저 보기 ↓</a>
     <a class="qmore" href="#form">따로 붙은 항목까지 넣고 예상 총액 보기 ↓</a>
   </div>`;
   qShown=true;
@@ -823,12 +863,14 @@ async function apply(btn){
   box.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 document.addEventListener("click",e=>{
+  if(e.target.closest("[data-example]")) $("reviewExample").open=true;
   const a=e.target.closest("[data-apply]"); if(a){ apply(a); return; }
   const c=e.target.closest("[data-tcopy]");
   if(c){ const m=c.closest(".ticket").querySelector("[data-tmsg]"); navigator.clipboard?.writeText(c.dataset.tcopy).then(()=>{m.hidden=false;setTimeout(()=>m.hidden=true,1800)}).catch(()=>{}); return; }
   const sh=e.target.closest("[data-tshare]");
   if(sh){ const u=sh.dataset.tshare; if(navigator.share) navigator.share({title:"스드메체크 검토 번호",text:"스드메 견적 무료 검토 결과 주소",url:u}).catch(()=>{}); else navigator.clipboard?.writeText(u); }
 });
+$("reviewExample").addEventListener("toggle",()=>{ const s=readState(); $("exApply").textContent=(s.sep?s.studio+s.dress+s.makeup:s.pkg)>=QMIN?"연락처 없이 무료 검토 신청":"총액 넣고 검토 신청하기"; });
 $("applyJump").addEventListener("click",e=>{ e.preventDefault(); $("pkg").scrollIntoView({block:"center"}); $("pkg").focus({preventScroll:true}); });
 // 결과를 본 수 세기: 결과가 처음 나오면 주소를 /result/로 바꿔 방문 통계에 따로 잡히게 한다 (처음 한 번만)
 let resultCounted=false;
